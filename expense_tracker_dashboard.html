@@ -1,0 +1,569 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F7F6F3;--surface:#FFFFFF;--surface2:#F2F1ED;
+  --ink:#1A1915;--ink2:#6B6A64;--ink3:#B0AFA8;
+  --accent:#2D6A4F;--accent-l:#D8EDDF;--accent-m:#52B788;
+  --amber:#E07A2D;--amber-l:#FDEBD8;
+  --red:#C0392B;--red-l:#FDECEA;
+  --blue:#1A56DB;--blue-l:#EEF2FF;
+  --border:#E8E7E2;--radius:10px;--radius-lg:16px;
+  font-family:'DM Sans',sans-serif;color:var(--ink);
+}
+
+.app{width:100%;min-height:100vh;background:var(--bg)}
+.screen-label{font-size:11px;font-weight:500;color:var(--ink3);letter-spacing:.08em;text-transform:uppercase;padding:32px 0 12px 32px}
+
+/* ── SIDEBAR + SHELL ── */
+.shell{display:flex;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin:0 0 40px}
+.sidebar{width:220px;min-height:580px;background:#19211E;flex-shrink:0;display:flex;flex-direction:column;padding:20px 0}
+.sb-brand{padding:0 20px 24px;display:flex;align-items:center;gap:10px}
+.sb-logo{width:30px;height:30px;background:var(--accent-m);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.sb-logo svg{width:16px;height:16px}
+.sb-name{font-size:15px;font-weight:600;color:#fff}
+.sb-section{font-size:10px;font-weight:500;color:#4A5E58;letter-spacing:.08em;text-transform:uppercase;padding:0 20px 8px}
+.sb-item{display:flex;align-items:center;gap:10px;padding:9px 20px;font-size:13px;font-weight:400;color:#9DBAAD;cursor:pointer;transition:background .15s}
+.sb-item.active{background:#243B33;color:#E0F2EA;font-weight:500;border-right:3px solid var(--accent-m)}
+.sb-item svg{width:15px;height:15px;opacity:.7}
+.sb-item.active svg{opacity:1}
+.sb-spacer{flex:1}
+.sb-user{padding:16px 20px;border-top:1px solid #243B33;display:flex;align-items:center;gap:10px}
+.sb-avatar{width:30px;height:30px;border-radius:50%;background:var(--accent-m);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff}
+.sb-uname{font-size:12px;font-weight:500;color:#9DBAAD}
+.sb-uemail{font-size:10px;color:#4A5E58}
+
+/* ── MAIN CONTENT ── */
+.main{flex:1;padding:28px 28px 28px 28px;overflow:hidden}
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.page-title{font-size:20px;font-weight:600}
+.page-sub{font-size:13px;color:var(--ink2);margin-top:2px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;border:none;font-family:inherit}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--ink2)}
+
+/* ── KPI CARDS ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.kpi-label{font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.kpi-val{font-size:22px;font-weight:600;font-family:'DM Mono',monospace}
+.kpi-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;margin-top:4px;padding:2px 7px;border-radius:20px}
+.kpi-badge.up{background:var(--accent-l);color:var(--accent)}
+.kpi-badge.down{background:var(--red-l);color:var(--red)}
+.kpi-badge.neutral{background:var(--surface2);color:var(--ink2)}
+
+/* ── BUDGET BARS ── */
+.section-title{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:12px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.budget-row{margin-bottom:14px}
+.budget-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.budget-cat{font-size:13px;font-weight:500}
+.budget-nums{font-size:12px;color:var(--ink2)}
+.budget-nums strong{color:var(--ink);font-family:'DM Mono',monospace}
+.bar-track{height:7px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px}
+.bar-ok{background:var(--accent-m)}
+.bar-warn{background:var(--amber)}
+.bar-over{background:var(--red)}
+
+/* ── RECENT TRANSACTIONS ── */
+.tx-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.tx-row:last-child{border-bottom:none}
+.tx-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.tx-info{flex:1}
+.tx-title{font-size:13px;font-weight:500}
+.tx-meta{font-size:11px;color:var(--ink3)}
+.tx-amount{font-family:'DM Mono',monospace;font-size:13px;font-weight:500}
+
+/* ── EMPTY STATE ── */
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:420px;text-align:center;padding:40px}
+.empty-icon{width:64px;height:64px;border-radius:16px;background:var(--surface2);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.empty-title{font-size:17px;font-weight:600;margin-bottom:8px}
+.empty-sub{font-size:13px;color:var(--ink2);max-width:280px;line-height:1.6;margin-bottom:20px}
+
+/* ── FORM ── */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+.label{font-size:12px;font-weight:500;color:var(--ink2)}
+.input{padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;color:var(--ink);background:var(--surface);outline:none}
+.input:focus{border-color:var(--accent)}
+.input.amount{font-family:'DM Mono',monospace;font-size:15px}
+.select{padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;color:var(--ink);background:var(--surface);appearance:none}
+.textarea{padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;color:var(--ink);background:var(--surface);resize:none;height:72px}
+.form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+
+/* ── TABLE ── */
+.table-wrap{overflow:hidden;border:1px solid var(--border);border-radius:var(--radius)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:10px 14px;font-size:11px;font-weight:500;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;background:var(--surface2);border-bottom:1px solid var(--border)}
+td{padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.cat-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:500}
+.pill-food{background:#D8EDDF;color:#2D6A4F}
+.pill-transport{background:#DBEAFE;color:#1E40AF}
+.pill-health{background:#FCE7F3;color:#9D174D}
+.pill-loisirs{background:#FEF3C7;color:#92400E}
+.pill-logement{background:#EDE9FE;color:#5B21B6}
+.pill-util{background:#F0F9FF;color:#0369A1}
+.filter-bar{display:flex;gap:10px;margin-bottom:16px;align-items:center}
+.filter-chip{padding:5px 12px;border:1px solid var(--border);border-radius:20px;font-size:12px;cursor:pointer;color:var(--ink2)}
+.filter-chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ── CATEGORIES ── */
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.cat-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cat-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.cat-name{font-size:14px;font-weight:500}
+.cat-spend{font-size:20px;font-weight:600;font-family:'DM Mono',monospace;margin-bottom:2px}
+.cat-budget-info{font-size:11px;color:var(--ink3);margin-bottom:10px}
+.cat-actions{display:flex;gap:8px;margin-top:12px}
+.cat-btn{padding:5px 10px;font-size:11px;border:1px solid var(--border);border-radius:6px;cursor:pointer;background:transparent;color:var(--ink2);font-family:inherit}
+</style>
+
+<div class="app">
+
+<!-- ══════════════════════════════════════════════════════════
+     ÉCRAN 1 — TABLEAU DE BORD (données)
+═══════════════════════════════════════════════════════════════ -->
+<div class="screen-label">Écran 1 — Tableau de bord</div>
+<div class="shell">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sb-brand">
+      <div class="sb-logo"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1.5" fill="#fff"/><rect x="9" y="2" width="5" height="5" rx="1.5" fill="#fff" opacity=".5"/><rect x="2" y="9" width="5" height="5" rx="1.5" fill="#fff" opacity=".5"/><rect x="9" y="9" width="5" height="5" rx="1.5" fill="#52B788"/></svg></div>
+      <span class="sb-name">Depense</span>
+    </div>
+    <div class="sb-section">Navigation</div>
+    <div class="sb-item active">
+      <svg viewBox="0 0 15 15" fill="currentColor"><path d="M7.5 1L1 6v8h4.5V9.5h4V14H14V6L7.5 1z"/></svg>Tableau de bord
+    </div>
+    <div class="sb-item">
+      <svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="2" width="11" height="11" rx="1"/><path d="M2 6h11M6 6v7"/></svg>Dépenses
+    </div>
+    <div class="sb-item">
+      <svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7.5" cy="7.5" r="5.5"/><path d="M7.5 5v2.5l2 1.5"/></svg>Budgets
+    </div>
+    <div class="sb-item">
+      <svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 4h9M3 7.5h9M3 11h5"/></svg>Catégories
+    </div>
+    <div class="sb-spacer"></div>
+    <div class="sb-user">
+      <div class="sb-avatar">YB</div>
+      <div><div class="sb-uname">Youssef B.</div><div class="sb-uemail">youssef@gmail.com</div></div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Bonjour, Youssef 👋</div>
+        <div class="page-sub">Voici votre résumé pour avril 2025</div>
+      </div>
+      <button class="btn btn-primary">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1v11M1 6.5h11" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+        Nouvelle dépense
+      </button>
+    </div>
+
+    <!-- KPIs -->
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Total ce mois</div>
+        <div class="kpi-val">3 240 MAD</div>
+        <div class="kpi-badge down">↑ +12% vs mars</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Budget global</div>
+        <div class="kpi-val">4 500 MAD</div>
+        <div class="kpi-badge neutral">72% consommé</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Dépenses / jour</div>
+        <div class="kpi-val">108 MAD</div>
+        <div class="kpi-badge up">↓ –8% vs mars</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Catégorie #1</div>
+        <div class="kpi-val">Alimentation</div>
+        <div class="kpi-badge neutral">1 020 MAD</div>
+      </div>
+    </div>
+
+    <!-- Budget + Transactions -->
+    <div class="two-col">
+      <!-- Budgets -->
+      <div class="card">
+        <div class="section-title">Budgets par catégorie</div>
+
+        <div class="budget-row">
+          <div class="budget-meta">
+            <span class="budget-cat">🛒 Alimentation</span>
+            <span class="budget-nums"><strong>1 020</strong> / 1 200 MAD</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill bar-warn" style="width:85%"></div></div>
+        </div>
+
+        <div class="budget-row">
+          <div class="budget-meta">
+            <span class="budget-cat">🚗 Transport</span>
+            <span class="budget-nums"><strong>480</strong> / 600 MAD</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill bar-ok" style="width:80%"></div></div>
+        </div>
+
+        <div class="budget-row">
+          <div class="budget-meta">
+            <span class="budget-cat">🏠 Logement</span>
+            <span class="budget-nums"><strong>1 200</strong> / 1 200 MAD</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill bar-ok" style="width:100%"></div></div>
+        </div>
+
+        <div class="budget-row">
+          <div class="budget-meta">
+            <span class="budget-cat">🎬 Loisirs</span>
+            <span class="budget-nums"><strong>420</strong> / 300 MAD</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill bar-over" style="width:100%"></div></div>
+          <div style="font-size:11px;color:var(--red);margin-top:4px">⚠ Budget dépassé de 120 MAD</div>
+        </div>
+
+        <div class="budget-row" style="margin-bottom:0">
+          <div class="budget-meta">
+            <span class="budget-cat">💊 Santé</span>
+            <span class="budget-nums"><strong>120</strong> / 400 MAD</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill bar-ok" style="width:30%"></div></div>
+        </div>
+      </div>
+
+      <!-- Dernières dépenses -->
+      <div class="card">
+        <div class="section-title">Dernières dépenses</div>
+
+        <div class="tx-row">
+          <div class="tx-icon" style="background:#D8EDDF">🛒</div>
+          <div class="tx-info"><div class="tx-title">Carrefour Market</div><div class="tx-meta">Alimentation · 23 avr.</div></div>
+          <div class="tx-amount" style="color:var(--red)">–185 MAD</div>
+        </div>
+        <div class="tx-row">
+          <div class="tx-icon" style="background:#DBEAFE">🚌</div>
+          <div class="tx-info"><div class="tx-title">Taxi InDrive</div><div class="tx-meta">Transport · 22 avr.</div></div>
+          <div class="tx-amount" style="color:var(--red)">–55 MAD</div>
+        </div>
+        <div class="tx-row">
+          <div class="tx-icon" style="background:#FEF3C7">🎬</div>
+          <div class="tx-info"><div class="tx-title">Netflix</div><div class="tx-meta">Loisirs · 20 avr.</div></div>
+          <div class="tx-amount" style="color:var(--red)">–120 MAD</div>
+        </div>
+        <div class="tx-row">
+          <div class="tx-icon" style="background:#FCE7F3">💊</div>
+          <div class="tx-info"><div class="tx-title">Pharmacie Maarif</div><div class="tx-meta">Santé · 19 avr.</div></div>
+          <div class="tx-amount" style="color:var(--red)">–75 MAD</div>
+        </div>
+        <div class="tx-row">
+          <div class="tx-icon" style="background:#EDE9FE">🏠</div>
+          <div class="tx-info"><div class="tx-title">Loyer avril</div><div class="tx-meta">Logement · 1 avr.</div></div>
+          <div class="tx-amount" style="color:var(--red)">–1 200 MAD</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     ÉCRAN 2 — TABLEAU DE BORD ÉTAT VIDE
+═══════════════════════════════════════════════════════════════ -->
+<div class="screen-label">Écran 2 — Tableau de bord · Première utilisation</div>
+<div class="shell">
+  <div class="sidebar">
+    <div class="sb-brand">
+      <div class="sb-logo"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1.5" fill="#fff"/><rect x="9" y="2" width="5" height="5" rx="1.5" fill="#fff" opacity=".5"/><rect x="2" y="9" width="5" height="5" rx="1.5" fill="#fff" opacity=".5"/><rect x="9" y="9" width="5" height="5" rx="1.5" fill="#52B788"/></svg></div>
+      <span class="sb-name">Depense</span>
+    </div>
+    <div class="sb-section">Navigation</div>
+    <div class="sb-item active"><svg viewBox="0 0 15 15" fill="currentColor"><path d="M7.5 1L1 6v8h4.5V9.5h4V14H14V6L7.5 1z"/></svg>Tableau de bord</div>
+    <div class="sb-item"><svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="2" width="11" height="11" rx="1"/><path d="M2 6h11M6 6v7"/></svg>Dépenses</div>
+    <div class="sb-item"><svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7.5" cy="7.5" r="5.5"/><path d="M7.5 5v2.5l2 1.5"/></svg>Budgets</div>
+    <div class="sb-item"><svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 4h9M3 7.5h9M3 11h5"/></svg>Catégories</div>
+    <div class="sb-spacer"></div>
+    <div class="sb-user"><div class="sb-avatar">YB</div><div><div class="sb-uname">Youssef B.</div><div class="sb-uemail">youssef@gmail.com</div></div></div>
+  </div>
+  <div class="main">
+    <div class="page-header">
+      <div><div class="page-title">Bienvenue sur Depense</div><div class="page-sub">Commencez à suivre vos finances dès maintenant</div></div>
+    </div>
+
+    <!-- Checklist d'onboarding -->
+    <div style="background:var(--accent-l);border:1px solid #B7DDCA;border-radius:var(--radius);padding:18px;margin-bottom:20px;display:flex;align-items:center;gap:16px">
+      <div style="font-size:22px">🌱</div>
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:600;color:var(--accent);margin-bottom:2px">Votre espace est prêt</div>
+        <div style="font-size:12px;color:#2D6A4F;opacity:.8">Quelques étapes pour bien démarrer</div>
+      </div>
+      <div style="font-size:12px;color:var(--accent);font-weight:500">0 / 3 complétées</div>
+    </div>
+
+    <div class="two-col">
+      <!-- Steps -->
+      <div class="card" style="display:flex;flex-direction:column;gap:12px">
+        <div class="section-title">Par où commencer ?</div>
+
+        <div style="display:flex;align-items:flex-start;gap:12px;padding:12px;border:1px solid var(--border);border-radius:8px">
+          <div style="width:28px;height:28px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0">1</div>
+          <div>
+            <div style="font-size:13px;font-weight:500;margin-bottom:2px">Créer vos catégories</div>
+            <div style="font-size:12px;color:var(--ink2)">Alimentation, transport, loisirs… Personnalisez-les selon votre usage.</div>
+            <button class="btn btn-ghost" style="margin-top:8px;font-size:12px;padding:5px 12px">Gérer les catégories →</button>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:flex-start;gap:12px;padding:12px;border:1px solid var(--border);border-radius:8px">
+          <div style="width:28px;height:28px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0">2</div>
+          <div>
+            <div style="font-size:13px;font-weight:500;margin-bottom:2px">Définir vos budgets</div>
+            <div style="font-size:12px;color:var(--ink2)">Fixez un plafond mensuel par catégorie pour rester dans vos objectifs.</div>
+            <button class="btn btn-ghost" style="margin-top:8px;font-size:12px;padding:5px 12px">Configurer les budgets →</button>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:flex-start;gap:12px;padding:12px;background:var(--accent-l);border:1px solid #B7DDCA;border-radius:8px">
+          <div style="width:28px;height:28px;border-radius:50%;background:var(--accent-m);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;color:#fff;font-weight:600">3</div>
+          <div>
+            <div style="font-size:13px;font-weight:600;margin-bottom:2px;color:var(--accent)">Ajouter votre première dépense</div>
+            <div style="font-size:12px;color:#2D6A4F">Enregistrez un achat et regardez votre tableau de bord prendre vie.</div>
+            <button class="btn btn-primary" style="margin-top:8px;font-size:12px;padding:6px 14px">+ Nouvelle dépense</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty chart placeholder -->
+      <div class="card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:260px">
+        <div style="width:72px;height:72px;border-radius:16px;background:var(--surface2);display:flex;align-items:center;justify-content:center;margin-bottom:16px">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="4" y="18" width="5" height="10" rx="1.5" fill="#B0AFA8"/><rect x="13" y="12" width="5" height="16" rx="1.5" fill="#B0AFA8"/><rect x="22" y="7" width="5" height="21" rx="1.5" fill="#B0AFA8"/></svg>
+        </div>
+        <div style="font-size:14px;font-weight:500;margin-bottom:6px">Aucune donnée à afficher</div>
+        <div style="font-size:12px;color:var(--ink3);text-align:center;max-width:220px;line-height:1.6">Votre analyse mensuelle apparaîtra ici après la première dépense enregistrée.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     ÉCRAN 3 — LISTE DES DÉPENSES
+═══════════════════════════════════════════════════════════════ -->
+<div class="screen-label">Écran 3 — Liste des dépenses</div>
+<div class="shell">
+  <div class="sidebar">
+    <div class="sb-brand"><div class="sb-logo"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1.5" fill="#fff"/><rect x="9" y="2" width="5" height="5" rx="1.5" fill="#fff" opacity=".5"/><rect x="2" y="9" width="5" height="5" rx="1.5" fill="#fff" opacity=".5"/><rect x="9" y="9" width="5" height="5" rx="1.5" fill="#52B788"/></svg></div><span class="sb-name">Depense</span></div>
+    <div class="sb-section">Navigation</div>
+    <div class="sb-item"><svg viewBox="0 0 15 15" fill="currentColor"><path d="M7.5 1L1 6v8h4.5V9.5h4V14H14V6L7.5 1z"/></svg>Tableau de bord</div>
+    <div class="sb-item active"><svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="2" width="11" height="11" rx="1"/><path d="M2 6h11M6 6v7"/></svg>Dépenses</div>
+    <div class="sb-item"><svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7.5" cy="7.5" r="5.5"/><path d="M7.5 5v2.5l2 1.5"/></svg>Budgets</div>
+    <div class="sb-item"><svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 4h9M3 7.5h9M3 11h5"/></svg>Catégories</div>
+    <div class="sb-spacer"></div>
+    <div class="sb-user"><div class="sb-avatar">YB</div><div><div class="sb-uname">Youssef B.</div><div class="sb-uemail">youssef@gmail.com</div></div></div>
+  </div>
+  <div class="main">
+    <div class="page-header">
+      <div><div class="page-title">Dépenses</div><div class="page-sub">23 dépenses · Avril 2025</div></div>
+      <button class="btn btn-primary"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1v11M1 6.5h11" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>Nouvelle dépense</button>
+    </div>
+
+    <div class="filter-bar">
+      <select class="select" style="width:130px;font-size:12px;padding:5px 10px">
+        <option>Avril 2025</option><option>Mars 2025</option><option>Février 2025</option>
+      </select>
+      <div class="filter-chip active">Toutes</div>
+      <div class="filter-chip">Alimentation</div>
+      <div class="filter-chip">Transport</div>
+      <div class="filter-chip">Loisirs</div>
+      <div class="filter-chip">Santé</div>
+      <div style="flex:1"></div>
+      <input class="input" style="width:180px;font-size:12px;padding:5px 10px" placeholder="🔍  Rechercher…">
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Titre</th><th>Catégorie</th><th>Date</th><th>Note</th><th style="text-align:right">Montant</th><th></th></tr></thead>
+        <tbody>
+          <tr><td style="font-weight:500">Carrefour Market</td><td><span class="cat-pill pill-food">🛒 Alimentation</span></td><td style="color:var(--ink2)">23 avr.</td><td style="color:var(--ink3);font-size:12px">Courses semaine</td><td style="text-align:right;font-family:'DM Mono',monospace;font-weight:500;color:var(--red)">–185 MAD</td><td><button class="cat-btn">✏</button></td></tr>
+          <tr><td style="font-weight:500">Taxi InDrive</td><td><span class="cat-pill pill-transport">🚌 Transport</span></td><td style="color:var(--ink2)">22 avr.</td><td style="color:var(--ink3);font-size:12px">Retour bureau</td><td style="text-align:right;font-family:'DM Mono',monospace;font-weight:500;color:var(--red)">–55 MAD</td><td><button class="cat-btn">✏</button></td></tr>
+          <tr><td style="font-weight:500">Netflix</td><td><span class="cat-pill pill-loisirs">🎬 Loisirs</span></td><td style="color:var(--ink2)">20 avr.</td><td style="color:var(--ink3);font-size:12px">Abonnement mensuel</td><td style="text-align:right;font-family:'DM Mono',monospace;font-weight:500;color:var(--red)">–120 MAD</td><td><button class="cat-btn">✏</button></td></tr>
+          <tr><td style="font-weight:500">Pharmacie Maarif</td><td><span class="cat-pill pill-health">💊 Santé</span></td><td style="color:var(--ink2)">19 avr.</td><td style="color:var(--ink3);font-size:12px">—</td><td style="text-align:right;font-family:'DM Mono',monospace;font-weight:500;color:var(--red)">–75 MAD</td><td><button class="cat-btn">✏</button></td></tr>
+          <tr><td style="font-weight:500">Restaurant Al Mounia</td><td><span class="cat-pill pill-food">🛒 Alimentation</span></td><td style="color:var(--ink2)">18 avr.</td><td style="color:var(--ink3);font-size:12px">Déjeuner client</td><td style="text-align:right;font-family:'DM Mono',monospace;font-weight:500;color:var(--red)">–220 MAD</td><td><button class="cat-btn">✏</button></td></tr>
+          <tr><td style="font-weight:500">Carburant Shell</td><td><span class="cat-pill pill-transport">🚌 Transport</span></td><td style="color:var(--ink2)">17 avr.</td><td style="color:var(--ink3);font-size:12px">Plein</td><td style="text-align:right;font-family:'DM Mono',monospace;font-weight:500;color:var(--red)">–320 MAD</td><td><button class="cat-btn">✏</button></td></tr>
+          <tr><td style="font-weight:500">Loyer avril</td><td><span class="cat-pill pill-logement">🏠 Logement</span></td><td style="color:var(--ink2)">1 avr.</td><td style="color:var(--ink3);font-size:12px">Virement mensuel</td><td style="text-align:right;font-family:'DM Mono',monospace;font-weight:500;color:var(--red)">–1 200 MAD</td><td><button class="cat-btn">✏</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">
+      <span style="font-size:12px;color:var(--ink3)">Affichage 1–7 sur 23</span>
+      <div style="display:flex;gap:6px">
+        <button class="cat-btn" style="padding:5px 14px">← Préc.</button>
+        <button class="cat-btn" style="padding:5px 14px;background:var(--accent);color:#fff;border-color:var(--accent)">1</button>
+        <button class="cat-btn" style="padding:5px 14px">2</button>
+        <button class="cat-btn" style="padding:5px 14px">3</button>
+        <button class="cat-btn" style="padding:5px 14px">Suiv. →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     ÉCRAN 4 — FORMULAIRE AJOUT DÉPENSE
+═══════════════════════════════════════════════════════════════ -->
+<div class="screen-label">Écran 4 — Ajouter une dépense</div>
+<div class="shell">
+  <div class="sidebar">
+    <div class="sb-brand"><div class="sb-logo"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1.5" fill="#fff"/><rect x="9" y="2" width="5" height="5" rx="1.5" fill="#fff" opacity=".5"/><rect x="2" y="9" width="5" height="5" rx="1.5" fill="#fff" opacity=".5"/><rect x="9" y="9" width="5" height="5" rx="1.5" fill="#52B788"/></svg></div><span class="sb-name">Depense</span></div>
+    <div class="sb-section">Navigation</div>
+    <div class="sb-item"><svg viewBox="0 0 15 15" fill="currentColor"><path d="M7.5 1L1 6v8h4.5V9.5h4V14H14V6L7.5 1z"/></svg>Tableau de bord</div>
+    <div class="sb-item active"><svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="2" width="11" height="11" rx="1"/><path d="M2 6h11M6 6v7"/></svg>Dépenses</div>
+    <div class="sb-item"><svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7.5" cy="7.5" r="5.5"/><path d="M7.5 5v2.5l2 1.5"/></svg>Budgets</div>
+    <div class="sb-item"><svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 4h9M3 7.5h9M3 11h5"/></svg>Catégories</div>
+    <div class="sb-spacer"></div>
+    <div class="sb-user"><div class="sb-avatar">YB</div><div><div class="sb-uname">Youssef B.</div><div class="sb-uemail">youssef@gmail.com</div></div></div>
+  </div>
+  <div class="main">
+    <div class="page-header">
+      <div><div class="page-title">Nouvelle dépense</div><div class="page-sub">Renseignez les détails de votre dépense</div></div>
+    </div>
+
+    <div style="max-width:560px">
+      <!-- Montant en vedette -->
+      <div style="background:var(--accent-l);border:1px solid #B7DDCA;border-radius:var(--radius-lg);padding:24px;margin-bottom:24px;text-align:center">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:8px">Montant</div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:8px">
+          <input class="input amount" value="185" style="width:160px;font-size:28px;font-weight:600;text-align:center;background:transparent;border-color:#B7DDCA;color:var(--accent)">
+          <span style="font-size:18px;font-weight:500;color:var(--accent)">MAD</span>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group full">
+          <label class="label">Titre de la dépense *</label>
+          <input class="input" value="Carrefour Market" placeholder="Ex: Restaurant, Essence…">
+        </div>
+        <div class="form-group">
+          <label class="label">Catégorie *</label>
+          <select class="select">
+            <option selected>🛒 Alimentation</option>
+            <option>🚌 Transport</option>
+            <option>🏠 Logement</option>
+            <option>🎬 Loisirs</option>
+            <option>💊 Santé</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="label">Date *</label>
+          <input class="input" type="date" value="2025-04-23">
+        </div>
+        <div class="form-group full">
+          <label class="label">Note (optionnelle)</label>
+          <textarea class="textarea" placeholder="Ajoutez un commentaire…">Courses de la semaine</textarea>
+        </div>
+      </div>
+
+      <!-- Budget restant -->
+      <div style="background:var(--amber-l);border:1px solid #F5D5B0;border-radius:8px;padding:12px 16px;margin-top:16px;display:flex;align-items:center;gap:10px">
+        <span style="font-size:14px">⚡</span>
+        <div style="flex:1">
+          <div style="font-size:12px;font-weight:500;color:var(--amber)">Budget Alimentation presque atteint</div>
+          <div style="font-size:11px;color:var(--amber);opacity:.8">835 MAD dépensés sur 1 200 MAD ce mois. Il reste 365 MAD.</div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-ghost">Annuler</button>
+        <button class="btn btn-primary">Enregistrer la dépense</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     ÉCRAN 5 — GESTION DES CATÉGORIES
+═══════════════════════════════════════════════════════════════ -->
+<div class="screen-label">Écran 5 — Catégories & budgets</div>
+<div class="shell" style="margin-bottom:8px">
+  <div class="sidebar">
+    <div class="sb-brand"><div class="sb-logo"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1.5" fill="#fff"/><rect x="9" y="2" width="5" height="5" rx="1.5" fill="#fff" opacity=".5"/><rect x="2" y="9" width="5" height="5" rx="1.5" fill="#fff" opacity=".5"/><rect x="9" y="9" width="5" height="5" rx="1.5" fill="#52B788"/></svg></div><span class="sb-name">Depense</span></div>
+    <div class="sb-section">Navigation</div>
+    <div class="sb-item"><svg viewBox="0 0 15 15" fill="currentColor"><path d="M7.5 1L1 6v8h4.5V9.5h4V14H14V6L7.5 1z"/></svg>Tableau de bord</div>
+    <div class="sb-item"><svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="2" width="11" height="11" rx="1"/><path d="M2 6h11M6 6v7"/></svg>Dépenses</div>
+    <div class="sb-item"><svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7.5" cy="7.5" r="5.5"/><path d="M7.5 5v2.5l2 1.5"/></svg>Budgets</div>
+    <div class="sb-item active"><svg viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 4h9M3 7.5h9M3 11h5"/></svg>Catégories</div>
+    <div class="sb-spacer"></div>
+    <div class="sb-user"><div class="sb-avatar">YB</div><div><div class="sb-uname">Youssef B.</div><div class="sb-uemail">youssef@gmail.com</div></div></div>
+  </div>
+  <div class="main">
+    <div class="page-header">
+      <div><div class="page-title">Catégories & budgets</div><div class="page-sub">6 catégories · Avril 2025</div></div>
+      <button class="btn btn-primary"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1v11M1 6.5h11" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>Nouvelle catégorie</button>
+    </div>
+
+    <div class="cat-grid">
+
+      <div class="cat-card">
+        <div class="cat-header"><div class="cat-dot" style="background:#2D6A4F"></div><div class="cat-name">Alimentation</div></div>
+        <div class="cat-spend">1 020 MAD</div>
+        <div class="cat-budget-info">Budget : 1 200 MAD / mois</div>
+        <div class="bar-track"><div class="bar-fill bar-warn" style="width:85%"></div></div>
+        <div style="font-size:11px;color:var(--amber);margin-top:4px">⚡ 85% — Attention</div>
+        <div class="cat-actions"><button class="cat-btn">✏ Modifier</button><button class="cat-btn">🎯 Budget</button></div>
+      </div>
+
+      <div class="cat-card">
+        <div class="cat-header"><div class="cat-dot" style="background:#1E40AF"></div><div class="cat-name">Transport</div></div>
+        <div class="cat-spend">480 MAD</div>
+        <div class="cat-budget-info">Budget : 600 MAD / mois</div>
+        <div class="bar-track"><div class="bar-fill bar-ok" style="width:80%"></div></div>
+        <div style="font-size:11px;color:var(--ink3);margin-top:4px">80% consommé</div>
+        <div class="cat-actions"><button class="cat-btn">✏ Modifier</button><button class="cat-btn">🎯 Budget</button></div>
+      </div>
+
+      <div class="cat-card">
+        <div class="cat-header"><div class="cat-dot" style="background:#5B21B6"></div><div class="cat-name">Logement</div></div>
+        <div class="cat-spend">1 200 MAD</div>
+        <div class="cat-budget-info">Budget : 1 200 MAD / mois</div>
+        <div class="bar-track"><div class="bar-fill bar-ok" style="width:100%"></div></div>
+        <div style="font-size:11px;color:var(--ink3);margin-top:4px">100% — Budget exact</div>
+        <div class="cat-actions"><button class="cat-btn">✏ Modifier</button><button class="cat-btn">🎯 Budget</button></div>
+      </div>
+
+      <div class="cat-card" style="border-color:#F5C0C0">
+        <div class="cat-header"><div class="cat-dot" style="background:var(--red)"></div><div class="cat-name">Loisirs</div><div style="margin-left:auto;background:var(--red-l);color:var(--red);font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px">Dépassé</div></div>
+        <div class="cat-spend" style="color:var(--red)">420 MAD</div>
+        <div class="cat-budget-info">Budget : 300 MAD / mois · <strong style="color:var(--red)">+120 MAD</strong></div>
+        <div class="bar-track"><div class="bar-fill bar-over" style="width:100%"></div></div>
+        <div style="font-size:11px;color:var(--red);margin-top:4px">⚠ Dépassement de 120 MAD</div>
+        <div class="cat-actions"><button class="cat-btn">✏ Modifier</button><button class="cat-btn">🎯 Budget</button></div>
+      </div>
+
+      <div class="cat-card">
+        <div class="cat-header"><div class="cat-dot" style="background:#9D174D"></div><div class="cat-name">Santé</div></div>
+        <div class="cat-spend">120 MAD</div>
+        <div class="cat-budget-info">Budget : 400 MAD / mois</div>
+        <div class="bar-track"><div class="bar-fill bar-ok" style="width:30%"></div></div>
+        <div style="font-size:11px;color:var(--ink3);margin-top:4px">30% consommé</div>
+        <div class="cat-actions"><button class="cat-btn">✏ Modifier</button><button class="cat-btn">🎯 Budget</button></div>
+      </div>
+
+      <div class="cat-card" style="border-style:dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:160px;cursor:pointer">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:10px;color:var(--ink3)">+</div>
+        <div style="font-size:13px;font-weight:500;color:var(--ink2)">Nouvelle catégorie</div>
+        <div style="font-size:11px;color:var(--ink3);margin-top:4px">Cliquez pour créer</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
